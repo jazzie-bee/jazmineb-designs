@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/x-icon" href="/images/jb_logo_favicon.ico">
+    <script src="https://kit.fontawesome.com/9db0402647.js" crossorigin="anonymous"></script>
+    <title>Portfolio Site</title>
+</head>
+<body>
+    <script src="script.js"></script>
+    <nav class="navbarwrapper">
+            <div class="logo">
+                <a href="index.html"><img src="https://i.ibb.co/W4WKJHxs/JB-logo-trans-bg.png" alt="jbdesigns-logo"></a>
+            </div>
+            <div class="navli">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li class="dropdown"><a href="works.html" class="dropbtn">Works<i class="fa fa-caret-down"></i></a>
+                        <ul class="dropdown-content">
+                            <li><a href="/works.html#graphicDesign">Graphic Design</a></li>
+                            <li class="sub-item"><a href="logofolio.html/">Logos</a></li>
+                            <li class="sub-item"><a href="posters.html">Posters</a></li>
+                            <li><a href="/works.html#uiuxDesign">UI/UX Design</a></li>
+                            <li><a href="/works.html#webDesign">Web Design</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html" class="btn btn-cta">Contact</a></li>
+                </ul>
+            </div>
+    </nav>
+
+    <main>
+        <header class="hero-wrapper">
+            <!-- Cosmetic bar to create browser window look -->
+            <div class="title-bar"></div>
+            <div class="hero-container">
+                <div class="hero-text">
+                    <h1>UI/UX DESIGNER</h1>
+                    <h1 class="line-2">& ILLUSTRATOR</h1>
+                    <p>Welcome, I'm Jazmine Brown, a designer from Texas.
+                        <br>I thrive on creating useful graphics and digital experiences for everyone.</p>
+                    <a href="#" class="btn btn-cv">View CV</a>
+                </div>
+                <div class="hero-img"><img src="https://i.ibb.co/mr95vJFh/DSCF1188.jpg" alt="profile picture" class="me"></div>
+            </div>
+        </header>
+        <div class="gallery-container">
+            <div class="tabbed-container">
+                <!-- Tab links -->
+                <div class="tab-list" role="tablist">
+                    <button class="tablinks active" role="tab" id="tab-graphicDesign">Graphic Design</button>
+                    <button class="tablinks" role="tab" id="tab-uiuxDesign">UI/UX Design</button>
+                    <button class="tablinks" role="tab" id="tab-webDesign">Web Design</button>
+                </div>
+                <!-- Tab content -->
+                <div class="tabcontent">
+                    <div id="graphicDesign" class="tabcontent project-content active" role="tabpanel" data-section="graphicDesign">
+                        <div class="section-title"><h1>Graphic Design</h1></div>
+                        <div class="project-cards">
+                            <div class="card">
+                                    <img src="https://i.ibb.co/NdYMwg22/card-thumbnail.webp" alt="project-tmb" class="thumbnail">
+                                <div class="card-content">
+                                    <h2 class="card-title">Knot Just Coffee App</h2>
+                                    <p>Skip the lines and get fresh pretzels and coffee delivered straight to you!</p>
+                                    <sub>UI/UX Design | Branding</sub>
+                                    <div class="view-link"><sub class="view-link">View Case Study</sub></div>
+                                </div>
+                            </div>
+                            <div class="card">
+                                    <img src="https://i.ibb.co/NdYMwg22/card-thumbnail.webp" alt="project-tmb" class="thumbnail">
+                                <div class="card-content">
+                                    <h2 class="card-title">Knot Just Coffee App</h2>
+                                    <p>Skip the lines and get fresh pretzels and coffee delivered straight to you!</p>
+                                    <sub>UI/UX Design | Branding</sub>
+                                    <div class="view-link"><sub class="view-link">View Case Study</sub></div>
+                                </div>
+                            </div>
+                            <a href="works.html#graphicDesign" class="seemore">See all Graphic Design</a>
+                        </div>
+                    </div>
+
+                    <div id="uiux" class="tabcontent project-content" role="tabpanel" data-section="uiux">
+                        <div class="section-title"><h1>UI/UX</h1></div>
+                        <div class="project-cards">
+                            <div class="card">
+                                    <img src="https://i.ibb.co/NdYMwg22/card-thumbnail.webp" alt="project-tmb" class="thumbnail">
+                                <div class="card-content">
+                                    <h2 class="card-title">Knot Just Coffee App</h2>
+                                    <p>Skip the lines and get fresh pretzels and coffee delivered straight to you!</p>
+                                    <sub>UI/UX Design | Branding</sub>
+                                    <div class="view-link"><sub class="view-link">View Case Study</sub></div>
+                                </div>
+                            </div>
+                            <div class="card">
+                                    <img src="https://i.ibb.co/NdYMwg22/card-thumbnail.webp" alt="project-tmb" class="thumbnail">
+                                <div class="card-content">
+                                    <h2 class="card-title">Knot Just Coffee App</h2>
+                                    <p>Skip the lines and get fresh pretzels and coffee delivered straight to you!</p>
+                                    <sub>UI/UX Design | Branding</sub>
+                                    <div class="view-link"><sub class="view-link">View Case Study</sub></div>
+                                </div>
+                            </div>
+                            <a href="works.html#uiuxDesign" class="seemore">See all UI/UX Design</a>
+                        </div>
+                    </div>
+
+                    <div id="webDesign" class="tabcontent project-content" role="tabpanel" data-section="webDesign">
+                        <div class="section-title"><h1>Web Design</h1></div>
+                        <div class="project-cards">
+                            <div class="card">
+                                    <img src="https://i.ibb.co/NdYMwg22/card-thumbnail.webp" alt="project-tmb" class="thumbnail">
+                                <div class="card-content">
+                                    <h2 class="card-title">Knot Just Coffee App</h2>
+                                    <p>Skip the lines and get fresh pretzels and coffee delivered straight to you!</p>
+                                    <sub>UI/UX Design | Branding</sub>
+                                    <div class="view-link"><sub class="view-link">View Case Study</sub></div>
+                                </div>
+                            </div>
+                        </div>
+                        <a href="works.html#webDesign" class="seemore">See all Web Design</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-content">
+                <div class="section-title">
+                    <h1>Featured Projects</h1>
+                </div>
+                <div class="project-cards">
+                    <div class="card">
+                            <img src="https://i.ibb.co/vxVq0gc8/knot-just-coffee-screens.webp" alt="project-tmb" class="thumbnail">
+                        <div class="card-content">
+                            <h2 class="card-title">Knot Just Coffee App</h2>
+                            <p>Skip the lines and get fresh pretzels and coffee delivered straight to you!</p>
+                            <sub id="skill-tag">UI/UX Design | Branding</sub>
+                            <div class="view-link"><a href="project.html"><sub class="view-link">View Case Study</sub></a></div>
+                        </div>
+                    </div>
+                    <div class="card">
+                            <img src="https://i.ibb.co/GfTfbm1Y/pelican-s-laugh-logo.webp" alt="project-tmb" class="thumbnail">
+                        <div class="card-content">
+                            <h2 class="card-title">Pelican's Laugh Rebrand</h2>
+                            <p>Rebranding project for a smalltown comedy club and bar.</p>
+                            <sub>Graphic Design | Branding</sub>
+                            <div class="view-link"><a href="project.html"><sub class="view-link">View Case Study</sub></a></div>
+                        </div>
+                    </div>
+                    <div class="card">
+                            <img src="https://i.ibb.co/04TRx7D/HA-logo-thumbnail.webp" alt="project-tmb" class="thumbnail">
+                        <div class="card-content">
+                            <h2 class="card-title">Hybrid Arts Logo Design</h2>
+                            <p>Personal branding design</p>
+                            <sub>Graphic Design | Logo design</sub>
+                            <div class="view-link"><a href="project.html"><sub class="view-link">View Case Study</sub></a></div>
+                        </div>
+                    </div>
+                    <div class="card">
+                            <img src="https://i.ibb.co/Rk2yZzN1/rave-event-flyer-mockup.webp" alt="project-tmb" class="thumbnail">
+                        <div class="card-content">
+                            <h2 class="card-title">Rave Event Poster</h2>
+                            <p>Digital publishing project for a rave event.</p>
+                            <sub>Print Design | Graphic Design</sub>
+                            <div class="view-link"><a href="project.html"><sub class="view-link">View Case Study</sub></a></div>
+                        </div>
+                    </div>
+                </div>
+                <a href="works.html" class="seemore">See More...</a>
+            </div>
+        </div>
+        
+        <div class="contact responsive-form">
+            <div class="contact-text">
+                <h3>The Abyss</h3>
+                <p contenteditable="true">Want to work together? Don’t hesitate to toss your <br>message into the abyss below.</p>
+            </div>
+            <form action="/project4/action_page.php">
+                <input type="text" class="form-name" placeholder="Name"><br>
+                <input type="email" class="form-email" placeholder="Email"><br>
+                <textarea class="form-message" placeholder="Message"></textarea><br>
+                <button type="submit" class="submit">Submit</button>
+            </form>
+        </div>
+
+            <!-- Pagedoll -->
+        <div class="pagedoll-container">
+            <a href="#" target="_blank">
+                <img src="https://i.ibb.co/GfQDMfhZ/sairi-pagedoll-eyes-open.png"
+                onmouseover="this.src='https://i.ibb.co/KjbV4WTh/sairi-pagedoll-eyes-closed.png';"
+                onmouseout="this.src='https://i.ibb.co/GfQDMfhZ/sairi-pagedoll-eyes-open.png';" alt="character pagedoll chibi">
+            </a>
+            <span class="tooltip">Back to top</span>
+        </div>
+    </main>
+    <footer>
+        <div class="copyright">
+            <p>&copy; 2025 Jazmine Brown. All Rights Reserved.</p>
+        </div>
+        <div class="icons">
+            <a href="https://www.linkedin.com/in/jazmine-d-brown/"><i class="fa-brands fa-linkedin"></i></a>
+            <a href="https://www.behance.net/jazminedbrown"><i class="fa-brands fa-behance"></i></a>
+            <a href="https://dribbble.com/jazminedbrown"><i class="fa-brands fa-dribbble"></i></a>
+            <a href="mailto:jazminebrown97@pm.me"><i class="fa-solid fa-envelope"></i></a>
+        </div>
+        <div class="email">
+            <p>jazbrown97@outlook.com</p>
+        </div>
+    </footer>
+</body>
+</html>
