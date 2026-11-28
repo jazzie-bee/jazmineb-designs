@@ -6,153 +6,159 @@
     <link rel="stylesheet" href="style.css">
     <link rel="icon" type="image/x-icon" href="/images/jb_logo_favicon.ico">
     <script src="https://kit.fontawesome.com/9db0402647.js" crossorigin="anonymous"></script>
+    <script src="script.js"></script>
     <title>Jazmine's Works</title>
 </head>
 <body>
-    <script src="script.js"></script>
-    <nav class="navbarwrapper">
-            <div class="logo">
-                <a href="index.html"><img src="https://i.ibb.co/W4WKJHxs/JB-logo-trans-bg.png" alt="jbdesigns-logo"></a>
-            </div>
-            <div class="navli">
-                <ul>
+
+    <header class="site-navbar">
+            <a class="site-logo" href="index.html">
+                <img src="https://i.ibb.co/W4WKJHxs/JB-logo-trans-bg.png" alt="Jazmine Brown Designs logo">
+            </a>
+            <nav class="site-nav" aria-label="Primary">
+                <ul class="nav-list">
                     <li><a href="index.html">Home</a></li>
-                    <li class="dropdown"><a href="works.html" class="dropbtn">Works<i class="fa fa-caret-down"></i></a>
-                        <ul class="dropdown-content">
-                            <li><a href="/works.html#graphicDesign">Graphic Design</a></li>
-                            <li><a href="/works.html#uiuxDesign">UI/UX Design</a></li>
-                            <li><a href="/works.html#webDesign">Web Design</a></li>
+                    <li class="dropdown">
+                        <a href="works.html" class="nav-dropdown-toggle">Works <i class="fa fa-caret-down"></i></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="works.html#graphicDesign">Graphic Design</a></li>
+                            <li class="sub-item"><a href="logofolio.html/">Logos</a></li>
+                            <li class="sub-item"><a href="posters.html">Posters</a></li>
+                            <li><a href="works.html#uiuxDesign">UI/UX Design</a></li>
+                            <li><a href="works.html#webDesign">Web Design</a></li>
                         </ul>
                     </li>
                     <li><a href="about.html">About</a></li>
-                    <li><a href="contact.html" class="btn btn-cta">Contact</a></li>
+                    <li><a class="btn btn-primary" href="contact.html">Contact</a></li>
                 </ul>
-            </div>
-    </nav>
+            </nav>
+    </header>
 
     <main>
         <div class="gallery-container">
             <div id="graphicDesign" class="project-content works" data-section="graphicDesign">
                 <div class="work-title"><h1>Graphic Design</h1></div>
                 <div class="project-cards">
-                    <div class="card">
-                            <img src="https://i.ibb.co/GfTfbm1Y/pelican-s-laugh-logo.webp" alt="project-tmb" class="thumbnail">
-                        <div class="card-content">
-                            <h2 class="card-title">Pelican's Laugh Rebrand</h2>
-                            <p>Rebranding project for a smalltown comedy club and bar.</p>
-                            <sub>Graphic Design | Branding</sub>
-                            <div class="view-link"><sub class="view-link">View Case Study</sub></div>
+                    <article class="card">
+                        <img class="thumbnail" src="https://i.ibb.co/GfTfbm1Y/pelican-s-laugh-logo.webp"
+                        alt="Grid of logo design" loading="lazy">
+                        <div class="card-overlay">
+                        <h3 class="card-title">Pelican's Laugh Rebrand</h3>
+                        <p class="card-desc">Rebranding project for a smalltown comedy club and bar.</p>
+                        <p class="card-tags">Graphic Design | Branding</p>
+                        <a class="card-link" href="project.html">View case study</a>
                         </div>
-                    </div>
-                    <div class="card">
-                            <img src="https://i.ibb.co/yvtcr9f/HA-logo-thumbnail.webp" alt="project-tmb" class="thumbnail">
-                        <div class="card-content">
-                            <h2 class="card-title">Hybrid Arts Logo Design</h2>
-                            <p>Personal branding design</p>
-                            <sub>Graphic Design | Logo design</sub>
-                            <div class="view-link"><sub class="view-link">View Case Study</sub></div>
+                    </article>
+                    <article class="card">
+                        <img class="thumbnail" src="https://i.ibb.co/04TRx7D/HA-logo-thumbnail.webp"
+                            alt="Hybrid_Arts logo design" loading="lazy">
+                        <div class="card-overlay">
+                            <h3 class="card-title">Hybrid Arts Logo Design</h3>
+                            <p class="card-desc">Personal branding design</p>
+                            <p class="card-tags">Graphic Design | Logo design</p>
+                            <a class="card-link" href="project.html">View case study</a>
                         </div>
-                    </div>
-                    <div class="card">
-                            <img src="https://i.ibb.co/Rk2yZzN1/rave-event-flyer-mockup.webp" alt="project-tmb" class="thumbnail">
-                        <div class="card-content">
-                            <h2 class="card-title">Rave Event Poster</h2>
-                            <p>Digital publishing project for a rave event.</p>
-                            <sub>Print Design | Graphic Design</sub>
-                            <div class="view-link"><sub class="view-link">View Case Study</sub></div>
+                    </article>
+                    <article class="card">
+                        <img class="thumbnail" src="https://i.ibb.co/Rk2yZzN1/rave-event-flyer-mockup.webp"
+                            alt="Mockup of the rave event poster" loading="lazy">
+                        <div class="card-overlay">
+                            <h3 class="card-title">Rave Event Poster</h3>
+                            <p class="card-desc">Digital publishing project for a rave event.</p>
+                            <p class="card-tags">Print Design | Graphic Design</p>
+                            <a class="card-link" href="project.html">View case study</a>
                         </div>
-                    </div>
-                    <div class="card">
-                            <img src="https://i.ibb.co/20MhQbHv/logos.webp" alt="project-tmb" class="thumbnail">
-                        <div class="card-content">
-                            <h2 class="card-title">Logofolio</h2>
-                            <p>Various logos I have done since 2022</p>
-                            <sub>Graphic Design | Logos</sub>
-                            <div class="view-link"><sub class="view-link">View Case Study</sub></div>
+                    </article>
+                    <article class="card">
+                        <img class="thumbnail" src="https://i.ibb.co/20MhQbHv/logos.webp"
+                            alt="Mockup of the rave event poster" loading="lazy">
+                        <div class="card-overlay">
+                            <h3 class="card-title">Logofolio</h3>
+                            <p class="card-desc">Various logos I have done since 2022.</p>
+                            <p class="card-tags">Graphic Design | Logos</p>
+                            <a class="card-link" href="project.html">View case study</a>
                         </div>
-                    </div>
-                    <div class="card">
-                            <img src="https://i.ibb.co/vCKS2sKk/CML-poster-mockup.webp" alt="project-tmb" class="thumbnail">
-                        <div class="card-content">
-                            <h2 class="card-title">Como Las Movies Event Poster</h2>
-                            <p>An event poster created for a local indie-cumbia band from Austin, TX</p>
-                            <sub>Graphic Design | Print Design</sub>
-                            <div class="view-link"><sub class="view-link">View Case Study</sub></div>
+                    </article>
+                    <article class="card">
+                        <img class="thumbnail" src="https://i.ibb.co/vCKS2sKk/CML-poster-mockup.webp"
+                            alt="Mockup of the rave event poster" loading="lazy">
+                        <div class="card-overlay">
+                            <h3 class="card-title">Como Las Movies Event Poster</h3>
+                            <p class="card-desc">An event poster created for a local indie-cumbia band from Austin, TX</p>
+                            <p class="card-tags">Graphic Design | Print Design</p>
+                            <a class="card-link" href="project.html">View case study</a>
                         </div>
-                    </div>
+                    </article>
                 </div>
             </div>
             <div id="uiuxDesign" class="project-content works" data-section="uiux">
                 <div class="work-title"><h1>UI/UX</h1></div>
                 <div class="project-cards">
-                    <div class="card">
-                            <img src="https://i.ibb.co/vxVq0gc8/knot-just-coffee-screens.webp" alt="project-tmb" class="thumbnail">
-                        <div class="card-content">
-                            <h2 class="card-title">Knot Just Coffee App</h2>
-                            <p>Skip the lines and get fresh pretzels and coffee delivered straight to you!</p>
-                            <sub>UI/UX Design | Branding</sub>
-                            <div class="view-link"><sub class="view-link">View Case Study</sub></div>
+                    <article class="card">
+                        <img class="thumbnail" src="https://i.ibb.co/vxVq0gc8/knot-just-coffee-screens.webp"
+                            alt="Mockup screenshots of coffee application" loading="lazy">
+                        <div class="card-overlay">
+                            <h3 class="card-title">Knot Just Coffee App</h3>
+                            <p class="card-desc">Skip the lines and get fresh pretzels and coffee delivered straight to you!</p>
+                            <p class="card-tags">UI/UX Design | Branding</p>
+                            <a class="card-link" href="project.html">View case study</a>
                         </div>
-                    </div>
-                    <div class="card">
-                            <img src="https://i.ibb.co/d4w2TL72/music-player.webp" alt="project-tmb" class="thumbnail">
-                        <div class="card-content">
-                            <h2 class="card-title">Music Player Webapp</h2>
-                            <p>Music player app I coded and designed in 2023.</p>
-                            <sub>UI/UX Design | Front-end</sub>
-                            <div class="view-link"><sub class="view-link">View Case Study</sub></div>
+                    </article>
+                    <article class="card">
+                        <img class="thumbnail" src="https://i.ibb.co/d4w2TL72/music-player.webp"
+                            alt="Screemshot of music player." loading="lazy">
+                        <div class="card-overlay">
+                            <h3 class="card-title">Music Player Webapp</h3>
+                            <p class="card-desc">DMusic player app I coded and designed in 2023.</p>
+                            <p class="card-tags">UI/UX Design | Front-end</p>
+                            <a class="card-link" href="project.html">View case study</a>
                         </div>
-                    </div>
+                    </article>
                 </div>
             </div>
             <div id="webDesign" class="project-content works" data-section="webDesign">
                 <div class="work-title"><h1>Web Design</h1></div>
                 <div class="project-cards">
-                    <div class="card">
-                            <img src="https://i.ibb.co/5xrZ73WR/portfolio-website.webp" alt="project-tmb" class="thumbnail">
-                        <div class="card-content">
-                            <h2 class="card-title">Portfolio Website</h2>
-                            <p>This site!</p>
-                            <sub>Web Design</sub>
+                    <article class="card">
+                        <img class="thumbnail" src="https://i.ibb.co/5xrZ73WR/portfolio-website.webp"
+                            alt="Screenshot of portfolio website" loading="lazy">
+                        <div class="card-overlay">
+                            <h3 class="card-title">Portfolio Website</h3>
+                            <p class="card-desc">This site!</p>
+                            <p class="card-tags">Web Design | Front-end</p>
+                        </div>
+                    </article>
+                    <article class="card">
+                        <img class="thumbnail" src="https://i.ibb.co/TqN1H11L/mangata-and-gallo-meta-course-website-project.webp"
+                            alt="Screenshot of portfolio website" loading="lazy">
+                        <div class="card-overlay">
+                            <h3 class="card-title">Mangata & Gallo E-commerce Website</h3>
+                            <p class="card-desc">Website project for a fictional brand</p>
+                            <p class="card-tags">Web Design | Front-end</p>
                             <div class="view-link"><sub class="view-link">View Case Study</sub></div>
                         </div>
-                    </div>
-                    <div class="card">
-                            <img src="https://i.ibb.co/TqN1H11L/mangata-and-gallo-meta-course-website-project.webp" alt="project-tmb" class="thumbnail">
-                        <div class="card-content">
-                            <h2 class="card-title">Shop Website</h2>
-                            <p>Website project for a fictional brand</p>
-                            <sub>Web Design</sub>
-                            <div class="view-link"><sub class="view-link">View Case Study</sub></div>
-                        </div>
-                    </div>
+                    </article>
                 </div>
             </div>
         </div>
-
-        <!-- Pagedoll -->
-            <div class="pagedoll-container">
-                <a href="#" target="_blank">
-                    <img src="https://i.ibb.co/GfQDMfhZ/sairi-pagedoll-eyes-open.png"
-                    onmouseover="this.src='https://i.ibb.co/KjbV4WTh/sairi-pagedoll-eyes-closed.png';"
-                    onmouseout="this.src='https://i.ibb.co/GfQDMfhZ/sairi-pagedoll-eyes-open.png';" alt="character pagedoll chibi">
-                </a>
-                <span class="tooltip">Back to top</span>
-            </div>
     </main>
-    <footer>
-        <div class="copyright">
-            <p>&copy; 2025 Jazmine Brown. All Rights Reserved.</p>
-        </div>
-        <div class="icons">
-            <a href="https://www.linkedin.com/in/jazmine-d-brown/"><i class="fa-brands fa-linkedin"></i></a>
-            <a href="https://www.behance.net/jazminedbrown"><i class="fa-brands fa-behance"></i></a>
-            <a href="https://dribbble.com/jazminedbrown"><i class="fa-brands fa-dribbble"></i></a>
-            <a href="mailto:jazminebrown97@pm.me"><i class="fa-solid fa-envelope"></i></a>
-        </div>
-        <div class="email">
-            <a href="mailto:jazbrown97@outlook.com">jazbrown97@outlook.com</a>
-        </div>
+
+    <!-- Pagedoll -->
+    <a class="pagedoll" href="#" target="_blank">
+        <img class="pagedoll-open" src="https://i.ibb.co/GfQDMfhZ/sairi-pagedoll-eyes-open.png" alt="character pagedoll chibi eyes open">
+        <img class="pagedoll-closed" src="https://i.ibb.co/KjbV4WTh/sairi-pagedoll-eyes-closed.png" alt="character pagedoll chibi eyes closed">
+        <span class="tooltip">Back to top</span>
+    </a>
+
+    <footer class="site-footer">
+        <p class="copyright">&copy; 2026 Jazmine Brown. All Rights Reserved.</p>
+        <ul class="footer-icons">
+            <li><a href="https://www.linkedin.com/in/jazmine-d-brown/"><i class="fa-brands fa-linkedin"></i></a></li>
+            <li><a href="https://www.behance.net/jazminedbrown"><i class="fa-brands fa-behance"></i></a></li>
+            <li><a href="https://dribbble.com/jazminedbrown"><i class="fa-brands fa-dribbble"></i></a></li>
+            <li><a href="mailto:jazminebrown97@pm.me"><i class="fa-solid fa-envelope"></i></a></li>
+        </ul>
+        <p class="footer-email">jazminebrown97@pm.me</p>
     </footer>
 </body>
 </html>

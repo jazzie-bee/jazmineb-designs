@@ -36,9 +36,9 @@ misc - box-shadows, effects(?), etc. */
     padding: 0;
 }
 
+/* || GLOBAL RULES */
 html {
     scroll-behavior: smooth;
-
     font-size: 18px;
 }
 
@@ -57,6 +57,11 @@ body {
 
     gap: 1rem;
     min-height: 100vh;
+}
+
+img {
+    display: block;
+    max-width: 100%;
 }
 
 p,
@@ -130,7 +135,6 @@ nav {
 
     text-align: center;
 
-    position: sticky;
     top: 0;
     width: 100%;
     height: 4.72rem;
@@ -153,13 +157,6 @@ li a {
 }
 
 ul {
-    float: right;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    gap: 1.5rem;
-
     list-style-type: none;
 }
 
@@ -210,9 +207,16 @@ footer {
     width: 100%;
 }
 
+.nav-list,
+.footer-icons {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
 /* || BLOCKS */
 /* || Pagedoll */
-.pagedoll-container {
+.pagedoll {
     position: fixed;
     display: inline-block;
     right: 0.125rem;
@@ -220,12 +224,12 @@ footer {
     z-index: 100;
 }
 
-.pagedoll-container img {
+.pagedoll img {
     height: auto;
     width: 15rem;
 }
 
-.pagedoll-container .tooltip {
+.pagedoll .tooltip {
     position: absolute;
     bottom: 100%;
     left: 0%;
@@ -239,8 +243,17 @@ footer {
     margin: 0.5rem;
 }
 
-.pagedoll-container:hover .tooltip {
+.pagedoll:hover .tooltip {
     visibility: visible;
+}
+
+.pagedoll-closed,
+.pagedoll:hover .pagedoll-open {
+    display: none;
+}
+
+.pagedoll:hover .pagedoll-closed {
+    display: block;
 }
 
 .tooltip:after {
@@ -258,27 +271,126 @@ footer {
     margin-bottom: -0.625rem;
 }
 
+/* || Buttons */
+.btn {
+    display: inline-block;
+    border: 0.13rem solid transparent;
+    border-radius: 6.3rem;
+    padding: 0.6rem 1.3rem;
+    font:
+        700 1rem "Montserrat",
+        sans-serif;
+    letter-spacing: 0.1rem;
+    text-align: center;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-primary {
+    background-color: #d91a4e;
+    /* border: 0.13rem solid transparent;
+    border-radius: 6.3rem; */
+
+    color: #f6f6f6;
+    /* text-align: center;
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: 0.1rem;
+
+    padding: 0.6rem 1.3rem;
+    margin: 0.3rem;
+    width: 9.2rem;
+
+    cursor: pointer; */
+}
+
+.btn-primary:hover,
+.btn-primary:focus-visible {
+    background-color: transparent;
+    color: #d91a4e;
+    border-color: #d91a4e;
+    transition: all 0.3s ease 0s;
+}
+
+.btn-accent {
+    background-color: #26d4e2;
+    color: #121212;
+}
+
+.btn-accent:hover {
+    background-color: transparent;
+    color: #26d4e2;
+    border-color: #26d4e2;
+    transition: all 0.3s ease 0s;
+}
+
 /* || Nav */
-.logo img {
+.site-logo img {
     display: block;
     width: 5.3125rem;
     height: auto;
 }
 
-.navli a {
+/* .navli a {
     padding: 0.875rem 1rem;
+} */
+
+.site-navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    position: sticky;
+    top: 0;
+    z-index: 999;
+
+    width: 100%;
+    height: 4.72rem;
+    margin: 1rem auto 0;
+    padding: 0 3rem;
 }
 
-.navbarwrapper-scroll {
+.site-navbar--scrolled {
     background-color: #121212;
 }
 
-.dropdown {
-    float: left;
-    overflow: hidden;
+.nav-list {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1.5rem;
 }
 
-.dropdown .dropbtn {
+.nav-list a {
+    transition: all 0.3s ease 0s;
+}
+
+/* :not(.btn) keeps the Contact button's own padding and hover colors */
+.site-nav a:not(.btn) {
+    padding: 0.875rem 1rem;
+}
+
+.site-nav a:not(.btn):hover,
+.site-nav a:not(.btn):focus-visible {
+    color: #26d4e2;
+}
+
+.site-nav i {
+    padding-left: 0.5rem;
+}
+
+.dropdown {
+    position: relative;
+}
+
+.nav-dropdown-toggle {
+    font-family: inherit;
+    font-size: 1rem;
+    color: #f6f6f6;
+}
+
+.dropdown .nav-dropdown-toggle {
     font-family: inherit;
     font-size: 1rem;
     color: white;
@@ -290,47 +402,53 @@ footer {
     margin: 0;
 }
 
-.dropdown:hover .dropbtn {
+.dropdown:hover .nav-dropdown-toggle,
+.dropdown:focus-within .nav-dropdown-toggle {
     background-color: #131313;
 }
 
-.dropdown-content {
+.dropdown-menu {
     display: none;
+
     position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 1;
+
     background-color: #131313;
     min-width: 10rem;
-    z-index: 1;
 }
 
-.dropdown-content a {
+.dropdown:hover .dropdown-menu,
+.dropdown:focus-within .dropdown-menu {
     display: block;
-    float: none;
+}
+
+.dropdown-menu a {
+    display: block;
+
+    padding: 0.875rem 1rem;
 
     color: #f6f6f6;
-    text-decoration: none;
+    /* text-decoration: none; */
     text-align: left;
-    padding: 0.875rem 1rem;
 }
 
-.dropdown-content a:hover {
+.dropdown-menu a:hover {
     background-color: #415058;
 }
 
-.dropdown:hover .dropdown-content {
-    display: block;
-}
-
-.dropdown-content .sub-item a {
+.dropdown-menu .sub-item a {
     padding-left: 2rem;
     font-size: 0.889rem;
     color: #b5b5b5;
 }
 
-.dropdown-content .sub-item a::before {
+.dropdown-menu .sub-item a::before {
     content: "– ";
 }
 
-.dropdown-content .sub-item a:hover {
+.dropdown-menu .sub-item a:hover {
     color: #f6f6f6;
 }
 
@@ -358,20 +476,22 @@ footer {
     transition: all 0.3s ease 0s;
 }
 
-/* || Hero window */
-.line-2 {
+/* ================ 
+|| Hero window 
+============== */
+.hero-accent {
+    font-family: "Audiowide", sans-serif;
+    font-weight: 400;
+    font-size: 3rem;
+    line-height: 1;
     color: #26d4e2;
 }
 
-.title-bar {
+.window-bar {
     border-bottom: 0.1rem solid #d91a4e;
     padding: 0.9rem 0.9rem;
 }
-.hero-wrapper {
-    /* display: flex;
-    justify-content: center;
-    align-items: center; */
-
+.hero {
     background: #121212;
     border: 0.1rem solid #d91a4e;
     width: 65%;
@@ -427,31 +547,6 @@ footer {
     transition: all 0.3s ease 0s;
 }
 
-a.btn {
-    background-color: #d91a4e;
-    border: 0.13rem solid transparent;
-    border-radius: 6.3rem;
-
-    color: #f6f6f6;
-    text-align: center;
-    text-transform: uppercase;
-    font-weight: 700;
-    letter-spacing: 0.1rem;
-
-    padding: 0.6rem 1.3rem;
-    margin: 0.3rem;
-    width: 9.2rem;
-
-    cursor: pointer;
-}
-
-a.btn:hover {
-    background-color: transparent;
-    color: #d91a4e;
-    border-color: #d91a4e;
-    transition: all 0.3s ease 0s;
-}
-
 .hero-img img {
     align-items: center;
     max-width: 21.875rem;
@@ -470,61 +565,10 @@ a.btn:hover {
     max-height: 70%;
 }
 
-/* || Tabs */
-.tabbed-container {
-    position: relative;
-}
-
-.tab-list {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    border: 0.0625rem solid #415058;
-    border-width: 0.0625rem 0 0.0625rem 0;
-    background-color: transparent;
-    width: 100%;
-}
-
-.tablinks {
-    font-family: "Montserrat", sans-serif;
-    font-weight: 400;
-    text-transform: capitalize;
-    color: #f6f6f6;
-    text-align: center;
-
-    background-color: inherit;
-    border: none;
-    border-radius: 0%;
-    float: left;
-    outline: none;
-    padding: 0.9375rem 9.375rem;
-    margin: 0;
-
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-.tablinks:hover {
-    background-color: #333;
-}
-
-.tablinks.active {
-    background-color: #131313;
-    border-bottom: 0.125rem solid #2dd4e2;
-}
-
-.tabcontent:not(.active) {
-    display: none;
-}
-
-.tablinks {
-    flex: 1;
-    padding: 1rem 1rem;
-}
-
-/* || Page content */
-.project-content {
+/* =========================
+|| PAGE CONTENT
+========================= */
+.project-section {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -536,9 +580,7 @@ a.btn:hover {
 .section-title {
     text-align: center;
 
-    border-right: 0.0625rem solid #525252;
-    border-bottom: 0.0625rem solid #525252;
-    border-left: 0.0625rem solid #525252;
+    border: 0.0625rem solid #525252;
     padding: 4rem 0.5rem;
     width: 50%;
     margin: auto;
@@ -594,7 +636,7 @@ a.btn:hover {
     height: 100%;
 }
 
-.card-content {
+.card-overlay {
     position: absolute;
     bottom: 0;
     left: 0;
@@ -608,33 +650,30 @@ a.btn:hover {
     padding: 0 1em;
 }
 
-.card:hover .card-content {
+.card:hover .card-overlay {
     height: 100%;
 }
 
-.card-content p {
+.card-desc {
     text-align: center;
 }
 
-.skill-tag {
+.card-tags {
     display: flex;
     align-items: center;
     justify-content: center;
 }
 
-.view-link {
+.card-link {
     text-decoration: underline;
     cursor: pointer;
     text-align: right;
     margin: 5rem 0 0;
 }
 
-.seemore:hover {
-    color: #26d4e2;
-    text-decoration: dotted;
-}
-
-/* Contact */
+/* =========================
+|| CONTACT
+========================= */
 .contact {
     /* display: block; */
 
@@ -660,56 +699,34 @@ a.btn:hover {
     height: 9.375rem;
 }
 
-button.submit {
-    background-color: #26d4e2;
-    border: 0.13rem solid transparent;
-    border-radius: 6.3rem;
-
-    color: #121212;
-    font-weight: 700;
-    text-align: center;
-    text-transform: uppercase;
-    letter-spacing: 0.1rem;
-
-    padding: 0.6rem 1.3rem;
-    margin: 0.3rem;
-    width: 9.2rem;
-
-    cursor: pointer;
-    align-self: end;
-}
-
-button.submit:hover {
-    background-color: transparent;
-    color: #26d4e2;
-    border-color: #26d4e2;
-    transition: all 0.3s ease 0s;
-}
-
 /* Footer */
 .copyright {
     width: 40%;
 }
 
-.icons {
+.footer-icons {
     width: 20%;
 }
 
-.icons a {
+.footer-icons a {
     padding: 0.5rem;
 }
 
-.icons a:hover {
+.footer-icons a:hover {
     color: #26d4e2;
 }
 
-.email {
+.footer-email {
     width: 40%;
 }
 
-/* WORKS PAGE */
+/* =========================
+|| WORKS PAGE
+========================= */
 
-/* PORJECT PAGE */
+/* =========================
+|| PORJECT PAGE
+========================= */
 .projectpage {
     display: flex;
     flex-direction: column;
@@ -717,7 +734,7 @@ button.submit:hover {
     align-items: center;
 }
 
-.projectheader {
+.project-hero {
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -728,7 +745,7 @@ button.submit:hover {
     overflow: hidden;
 }
 
-.projectheader img {
+.project-hero img {
     margin: auto;
     width: 100%;
     height: 100%;
@@ -736,7 +753,7 @@ button.submit:hover {
     object-position: bottom;
 }
 
-.projectheader h1 {
+.project-hero h1 {
     color: #d91a4e;
     position: absolute;
 
@@ -744,11 +761,44 @@ button.submit:hover {
     z-index: 999;
 }
 
-.btn-site a {
-    align-items: center;
+.projecttext h2 {
+    margin-top: 4rem;
+    text-align: left;
+    font-size: 2rem;
+}
 
-    position: absolute;
+.projecttext h3 {
+    font-size: 1.333rem;
+    margin: 1.5rem 0 0.5rem;
+}
+
+.projecttext > div {
+    scroll-margin-top: 6rem;
+}
+
+button.btn-site {
     background-color: #26d4e2;
+    border: 0.13rem solid transparent;
+    border-radius: 6.3rem;
+
+    color: #121212;
+    text-align: center;
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: 0.1rem;
+
+    padding: 0.6rem 1.3rem;
+    margin: 0.3rem;
+    width: 9.2rem;
+
+    cursor: pointer;
+}
+
+button.btn-site:hover {
+    background-color: transparent;
+    color: #26d4e2;
+    border-color: #26d4e2;
+    transition: all 0.3s ease 0s;
 }
 
 .content {
@@ -771,6 +821,10 @@ button.submit:hover {
 }
 
 .sidenav {
+    position: sticky;
+}
+
+.sidenav_list {
     display: flex;
     flex-direction: column;
     flex-shrink: 0;
@@ -795,12 +849,14 @@ button.submit:hover {
     color: #f6f6f6;
 }
 
-/* ABOUT PAGE */
+/* =========================
+|| ABOUT PAGE
+========================= */
 .aboutnavbar {
     margin-bottom: 8rem;
 }
 
-.hero-wrapper .about {
+.hero .about {
     margin: 1rem 5rem 5rem;
 }
 
@@ -813,12 +869,39 @@ button.submit:hover {
     color: #415058;
 }
 
-/* CONTACT PAGE */
+/* =========================
+|| CONTACT PAGE
+========================= */
 .contact-page {
     margin: 8rem auto 5rem;
 }
 
-/* MEDIA QUERIES */
+/* =========================
+|| UTILITIES 
+========================= */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.skip-link {
+    position: absolute;
+    left: -999px;
+}
+
+.skip-link:focus {
+    left: 1rem;
+    top: 1rem;
+    z-index: 1000;
+}
+
+/* =========================
+|| MEDIA QUERIES
+========================= */
 
 @media only screen and (max-width: 48rem) {
     .pagedoll {

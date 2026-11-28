@@ -6,49 +6,55 @@
     <link rel="stylesheet" href="style.css">
     <link rel="icon" type="image/x-icon" href="/images/jb_logo_favicon.ico">
     <script src="https://kit.fontawesome.com/9db0402647.js" crossorigin="anonymous"></script>
+    <script src="script.js"></script>
     <title>Project Page</title>
 </head>
 <body>
-    <script src="script.js"></script>
-    <nav class="navbarwrapper">
-            <div class="logo">
-                <a href="index.html"><img src="https://i.ibb.co/W4WKJHxs/JB-logo-trans-bg.png" alt="jbdesigns-logo"></a>
-            </div>
-            <div class="navli">
-                <ul>
+
+    <header class="site-navbar">
+            <a class="site-logo" href="index.html">
+                <img src="https://i.ibb.co/W4WKJHxs/JB-logo-trans-bg.png" alt="Jazmine Brown Designs logo">
+            </a>
+            <nav class="site-nav" aria-label="Primary">
+                <ul class="nav-list">
                     <li><a href="index.html">Home</a></li>
-                    <li class="dropdown"><a href="works.html" class="dropbtn">Works<i class="fa fa-caret-down"></i></a>
-                        <ul class="dropdown-content">
-                            <li><a href="/works.html#graphicDesign">Graphic Design</a></li>
-                            <li><a href="/works.html#uiuxDesign">UI/UX Design</a></li>
-                            <li><a href="/works.html#webDesign">Web Design</a></li>
+                    <li class="dropdown">
+                        <a href="works.html" class="nav-dropdown-toggle">Works <i class="fa fa-caret-down"></i></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="works.html#graphicDesign">Graphic Design</a></li>
+                            <li class="sub-item"><a href="logofolio.html/">Logos</a></li>
+                            <li class="sub-item"><a href="posters.html">Posters</a></li>
+                            <li><a href="works.html#uiuxDesign">UI/UX Design</a></li>
+                            <li><a href="works.html#webDesign">Web Design</a></li>
                         </ul>
                     </li>
                     <li><a href="about.html">About</a></li>
-                    <li><a href="contact.html" class="btn btn-cta">Contact</a></li>
+                    <li><a class="btn btn-primary" href="contact.html">Contact</a></li>
                 </ul>
-            </div>
-    </nav>
+            </nav>
+    </header>
     
     <main class="projectpage">
-        <header class="projectheader">
-            <h1 class="projecttitle">Knot Just Coffee</h1>
+        <header class="project-hero">
+            <h1 class="hero-title">Knot Just Coffee</h1>
             <img src="https://images.unsplash.com/photo-1500239038240-9b3b8bac73c3?q=80&w=774&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="black sand dune">
         </header>
         
-        <a href="#" class="btn btn-site">Visit Website</a>
+        <button href="#" class="btn btn-site">Visit Website</button>
 
-        <div class="content">
-            <ul class="sidenav">
-                <li><a href="/project.html#overview">Overview</a></li>
-                <li><a href="/project.html#emphasize">Emphasize</a></li>
-                <li><a href="/project.html#define">Define</a></li>
-                <li><a href="/project.html#designPhase">Design</a></li>
-                <li><a href="/project.html#usabilityStudy">Usability Study</a></li>
-                <li><a href="/project.html#iterations">Iterations</a></li>
-                <li><a href="/project.html#visualSystem">Visual System</a></li>
-                <li><a href="/project.html#outcome">Outcome</a></li>
-            </ul>
+        <article class="content">
+            <aside class="sidenav">
+                <ul class="sidenav_list">
+                    <li><a href="#overview">Overview</a></li>
+                    <li><a href="#define">Define</a></li>
+                    <li><a href="#emphasize">Emphasize</a></li>
+                    <li><a href="#designPhase">Design</a></li>
+                    <li><a href="#usabilityStudy">Usability Study</a></li>
+                    <li><a href="#iterations">Iterations</a></li>
+                    <li><a href="#visualSystem">Visual System</a></li>
+                    <li><a href="#outcome">Outcome</a></li>
+                </ul>
+            </aside>
 
             <img src="/images/knot_just_coffee_screens.webp" alt="" class="projectimg">
 
@@ -92,31 +98,25 @@
                 </div>
 
             </div>
-        </div>
-        
-        <!-- Pagedoll -->
-            <div class="pagedoll-container">
-                <a href="#" target="_blank">
-                    <img src="https://i.ibb.co/GfQDMfhZ/sairi-pagedoll-eyes-open.png"
-                    onmouseover="this.src='https://i.ibb.co/KjbV4WTh/sairi-pagedoll-eyes-closed.png';"
-                    onmouseout="this.src='https://i.ibb.co/GfQDMfhZ/sairi-pagedoll-eyes-open.png';" alt="character pagedoll chibi">
-                </a>
-                <span class="tooltip">Back to top</span>
-            </div>
+        </article>
     </main>
-    <footer>
-        <div class="copyright">
-            <p>&copy; 2025 Jazmine Brown. All Rights Reserved.</p>
-        </div>
-        <div class="icons">
-            <a href="https://www.linkedin.com/in/jazmine-d-brown/"><i class="fa-brands fa-linkedin"></i></a>
-            <a href="https://www.behance.net/jazminedbrown"><i class="fa-brands fa-behance"></i></a>
-            <a href="https://dribbble.com/jazminedbrown"><i class="fa-brands fa-dribbble"></i></a>
-            <a href="mailto:jazminebrown97@pm.me"><i class="fa-solid fa-envelope"></i></a>
-        </div>
-        <div class="email">
-            <p>jazbrown97@outlook.com</p>
-        </div>
+
+    <!-- Pagedoll -->
+    <a class="pagedoll" href="#" target="_blank">
+        <img class="pagedoll-open" src="https://i.ibb.co/GfQDMfhZ/sairi-pagedoll-eyes-open.png" alt="character pagedoll chibi eyes open">
+        <img class="pagedoll-closed" src="https://i.ibb.co/KjbV4WTh/sairi-pagedoll-eyes-closed.png" alt="character pagedoll chibi eyes closed">
+        <span class="tooltip">Back to top</span>
+    </a>
+
+    <footer class="site-footer">
+        <p class="copyright">&copy; 2026 Jazmine Brown. All Rights Reserved.</p>
+        <ul class="footer-icons">
+            <li><a href="https://www.linkedin.com/in/jazmine-d-brown/"><i class="fa-brands fa-linkedin"></i></a></li>
+            <li><a href="https://www.behance.net/jazminedbrown"><i class="fa-brands fa-behance"></i></a></li>
+            <li><a href="https://dribbble.com/jazminedbrown"><i class="fa-brands fa-dribbble"></i></a></li>
+            <li><a href="mailto:jazminebrown97@pm.me"><i class="fa-solid fa-envelope"></i></a></li>
+        </ul>
+        <p class="footer-email">jazminebrown97@pm.me</p>
     </footer>
 </body>
 </html>
