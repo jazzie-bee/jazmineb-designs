@@ -578,7 +578,9 @@ footer {
 }
 
 .section-title {
-    font: 400 3rem/1 "Audiowide", sans-serif;
+    font:
+        400 3rem/1 "Audiowide",
+        sans-serif;
     text-align: center;
 
     border: 0.0625rem solid #525252;
@@ -605,7 +607,7 @@ footer {
     grid-template-columns: repeat(
         4,
         1fr
-    ); /*span project cards over more cols to accomidate a lone project card that would take 2 cols to be centered. */
+    ); /*span project cards over more cols to accommodate a lone project card that would take 2 cols to be centered. */
     gap: 2em;
 }
 
@@ -626,8 +628,8 @@ footer {
     text-align: center;
 }
 
-.card:last-child:nth-child(odd) { 
-    grid-column: 2 / span 2; 
+.card:last-child:nth-child(odd) {
+    grid-column: 2 / span 2;
 }
 
 /* .card:nth-last-child(1):nth-child(odd) {
@@ -745,7 +747,7 @@ footer {
 ========================= */
 
 /* =========================
-|| PORJECT PAGE
+|| PROJECT PAGE
 ========================= */
 .project-page {
     display: flex;
