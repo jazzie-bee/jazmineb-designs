@@ -960,12 +960,6 @@ figcaption {
 /* =========================
 || GALLERY PAGES (logofolio, posters)
 ========================= */
-/* .gallery-intro {
-    max-width: 40rem;
-    padding: 0 1rem;
-    text-align: center;
-    line-height: 1.6;
-} */
 
 .gallery-grid {
     --ratio: 1;
@@ -1147,6 +1141,62 @@ body:has(.lightbox[open]) {
 /* =========================
 || MEDIA QUERIES
 ========================= */
+
+/* Gallery grid columns */
+
+
+/* Hero content size */
+@media only screen and (min-width: 1260px) {
+    .hero-container {
+        flex-wrap: wrap-reverse;
+    }
+
+    .hero-img {
+        margin: auto;
+    }
+}
+
+@media only screen and (max-width: 1080px) {
+    /* Footer: stack and center */
+    .site-footer {
+        flex-direction: column;
+        gap: 1.5rem;
+        padding: 2.5rem 1rem;
+    }
+
+    .copyright,
+    .footer-icons,
+    .footer-email {
+        width: auto;
+    }
+
+    .footer-icons {
+        gap: 0.5rem;
+        order: -1; /* icons first, then email, then copyright */
+    }
+
+    .footer-icons a {
+        padding: 0.75rem;
+        font-size: 1.25rem;
+    }
+
+    .footer-email {
+        order: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .copyright {
+        order: 1;
+    }
+}
+
+/* Gallery grid columns */
+@media only screen and (max-width: 1040px) {
+    .gallery-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
 /* Card columns, pagedoll, mobile hero/heading */
 @media only screen and (max-width: 796px) {
     /* one column of cards */
@@ -1162,6 +1212,11 @@ body:has(.lightbox[open]) {
 
     .card-link {
         margin-top: 1rem; /* was 5rem */
+    }
+
+    /* Gallery column */
+    .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     /* makes titles stay inside their outlines */
@@ -1234,8 +1289,8 @@ body:has(.lightbox[open]) {
     }
 }
 
-/* Change to hamburger nav */
-@media only screen and (max-width: 635px) {
+/* Change to hamburger nav and gallery grid */
+@media only screen and (max-width: 695px) {
     .site-navbar {
         padding: 0 1.25rem;
     }
@@ -1299,50 +1354,10 @@ body:has(.lightbox[open]) {
     .site-nav .dropdown-menu .sub-item a {
         padding-left: 2rem;
     }
-}
 
-@media only screen and (max-width: 1080px) {
-    /* Footer: stack and center */
-    .site-footer {
-        flex-direction: column;
-        gap: 1.5rem;
-        padding: 2.5rem 1rem;
-    }
-
-    .copyright,
-    .footer-icons,
-    .footer-email {
-        width: auto;
-    }
-
-    .footer-icons {
-        gap: 0.5rem;
-        order: -1; /* icons first, then email, then copyright */
-    }
-
-    .footer-icons a {
-        padding: 0.75rem;
-        font-size: 1.25rem;
-    }
-
-    .footer-email {
-        order: 0;
-        overflow-wrap: anywhere;
-    }
-
-    .copyright {
-        order: 1;
-    }
-}
-
-/* Hero content size */
-@media only screen and (min-width: 1260px) {
-    .hero-container {
-        flex-wrap: wrap-reverse;
-    }
-
-    .hero-img {
-        margin: auto;
+    /* Gallery column */
+    .gallery-grid {
+        grid-template-columns: 1fr;
     }
 }
 
