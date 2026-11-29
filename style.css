@@ -128,30 +128,6 @@ button {
     cursor: pointer;
 }
 
-nav {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-
-    text-align: center;
-
-    top: 0;
-    width: 100%;
-    height: 4.72rem;
-    margin: 1rem auto 0;
-    padding: 0 3rem;
-
-    z-index: 999;
-}
-
-nav li a:hover {
-    color: #26d4e2;
-}
-
-nav i {
-    padding-left: 0.5rem;
-}
-
 li a {
     transition: all 0.3s ease 0s;
 }
