@@ -15,7 +15,11 @@
             <a class="site-logo" href="index.html">
                 <img src="https://i.ibb.co/W4WKJHxs/JB-logo-trans-bg.png" alt="Jazmine Brown Designs logo">
             </a>
-            <nav class="site-nav" aria-label="Primary">
+            <button class="nav-toggle" type="button" aria-expanded="false"
+            aria-controls="primary-nav" aria-label="Open menu">
+                <i class="fa-solid fa-bars" aria-hidden="true"></i>
+            </button>  
+            <nav class="site-nav" id="primary-nav" aria-label="Primary">
                 <ul class="nav-list">
                     <li><a href="index.html">Home</a></li>
                     <li class="dropdown">
@@ -40,7 +44,7 @@
                 <h2>The Abyss</h2> <!-- h1 on contact.html, with class "contact contact--page" -->
                 <p>Want to work together? Don't hesitate to toss your message into the abyss below.</p>
             </div>
-            <form class="contact-form" action="YOUR-FORM-ENDPOINT" method="post">
+            <form class="contact-form" action="https://formi.dev/api/f/vk34ezov9fbh" method="post">
                 <label class="sr-only" for="contact-name">Name</label>
                 <input id="contact-name" name="name" type="text" placeholder="Name" autocomplete="name" required>
                 <label class="sr-only" for="contact-email">Email</label>
