@@ -790,7 +790,6 @@ footer {
     margin-bottom: 1rem;
 }
 
-.project-fig,
 .project-body {
     grid-column: 2;
 }
@@ -811,7 +810,7 @@ footer {
 
 .sidenav {
     grid-column: 1;
-    grid-row: 1 / span 2;
+    grid-row: 1;
 
     position: sticky;
     top: 7rem; /* clears the sticky navbar */
@@ -883,6 +882,55 @@ button.btn-site:hover {
     color: #26d4e2;
     border-color: #26d4e2;
     transition: all 0.3s ease 0s;
+}
+
+/* Overview: text left, image right. Wraps to one column when space runs out. */
+.overview-layout {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 2rem;
+}
+
+/* .overview-fig {
+    max-width: 100%;
+    height: auto;
+} */
+
+.overview-text {
+    flex: 3 1 20rem;
+}
+
+.overview-layout .project-fig {
+    flex: 2 1 14rem;
+}
+
+/* top of the first heading lines up with the top of the image */
+.overview-text h3:first-child {
+    margin-top: 0;
+}
+
+.research-graphs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+}
+
+.research-graph img {
+    width: 100%;
+    height: auto;
+}
+
+figcaption {
+    margin-top: 0.75rem;
+
+    font-family: "Montserrat", sans-serif;
+    font-weight: 400;
+    font-size: 0.778rem;
+    letter-spacing: 0.03rem;
+    text-align: center;
+    color: #b5b5b5;
 }
 
 /* =========================
@@ -1020,7 +1068,6 @@ button.btn-site:hover {
         gap: 0.5rem 1rem;
     }
 
-    .project-fig,
     .project-body {
         grid-column: 1;
     }
