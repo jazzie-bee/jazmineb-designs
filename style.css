@@ -100,7 +100,7 @@ h2 {
     text-decoration: none;
     color: #f6f6f6;
 
-    margin-top: 30%;
+    /* margin-top: 30%; */
 }
 
 h3 {
@@ -731,7 +731,7 @@ footer {
     align-items: start;
 
     width: min(78rem, 100% - 2rem);
-    margin-top: 3rem;
+    margin-top: 1rem;
 }
 
 .project-hero {
@@ -761,8 +761,12 @@ footer {
     z-index: 999;
 }
 
+.project-body {
+    grid-column: 2;
+}
+
 .project-body h2 {
-    margin-top: 4rem;
+    margin: 2rem 0 1.5rem;
     text-align: left;
     font-size: 2rem;
 }
@@ -790,8 +794,8 @@ footer {
     margin-bottom: 1rem;
 }
 
-.project-body {
-    grid-column: 2;
+.project-body section {
+    margin-bottom: 3rem;
 }
 
 .project-fig img {
@@ -801,10 +805,10 @@ footer {
 
 .project-layout figure {
     display: grid;
+    margin-block: 1.5rem;
 }
 
 .project-layout figcaption {
-    font: inherit;
     color: #f6f6f6;
 }
 
