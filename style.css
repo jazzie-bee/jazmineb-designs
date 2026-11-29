@@ -888,18 +888,12 @@ button.btn-site:hover {
     transition: all 0.3s ease 0s;
 }
 
-/* Overview: text left, image right. Wraps to one column when space runs out. */
 .overview-layout {
     display: flex;
     flex-wrap: wrap;
     align-items: flex-start;
     gap: 2rem;
 }
-
-/* .overview-fig {
-    max-width: 100%;
-    height: auto;
-} */
 
 .overview-text {
     flex: 3 1 20rem;
@@ -909,7 +903,6 @@ button.btn-site:hover {
     flex: 2 1 14rem;
 }
 
-/* top of the first heading lines up with the top of the image */
 .overview-text h3:first-child {
     margin-top: 0;
 }
@@ -962,6 +955,170 @@ figcaption {
 ========================= */
 .contact-page {
     margin: 8rem auto 5rem;
+}
+
+/* =========================
+|| GALLERY PAGES (logofolio, posters)
+========================= */
+/* .gallery-intro {
+    max-width: 40rem;
+    padding: 0 1rem;
+    text-align: center;
+    line-height: 1.6;
+} */
+
+.gallery-grid {
+    --ratio: 1;
+
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.5rem;
+
+    width: min(100% - 2rem, 78rem);
+    margin-bottom: 5rem;
+}
+
+.gallery-grid--posters {
+    --ratio: 2 / 3;
+}
+
+.gallery-item {
+    display: block;
+    position: relative;
+
+    width: 100%;
+    aspect-ratio: var(--ratio);
+    padding: 0;
+
+    background-color: #1a1a1a;
+    border: 0.0625rem solid #415058;
+
+    cursor: zoom-in;
+    transition:
+        transform 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* .gallery-grid--logos .gallery-item img {
+    padding: 1rem;
+} */
+
+.gallery-item:focus-visible {
+    z-index: 1;
+    transform: scale(1.05);
+    border-color: #26d4e2;
+    box-shadow: 0 0.75rem 1.5rem rgba(0, 0, 0, 0.5);
+}
+
+@media (hover: hover) {
+    .gallery-item:hover {
+        z-index: 1;
+        transform: scale(1.05);
+        border-color: #26d4e2;
+        box-shadow: 0 0.75rem 1.5rem rgba(0, 0, 0, 0.5);
+    }
+}
+
+/* || Lightbox */
+.lightbox {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 1rem;
+    overflow: hidden;
+
+    border: none;
+    background-color: rgba(18, 18, 18, 0.95);
+    color: #f6f6f6;
+}
+
+.lightbox[open] {
+    display: grid;
+    place-items: center;
+    animation: lightbox-in 0.2s ease;
+}
+
+@keyframes lightbox-in {
+    from {
+        opacity: 0;
+    }
+}
+
+.lightbox-figure {
+    display: grid;
+    justify-items: center;
+    gap: 0.75rem;
+}
+
+.lightbox-img {
+    width: auto;
+    height: auto;
+    max-width: min(100%, 90vw);
+    max-height: calc(100dvh - 7rem); /* leaves room for the caption */
+    object-fit: contain;
+}
+
+.lightbox-caption:empty {
+    display: none;
+}
+
+.lightbox-close,
+.lightbox-nav {
+    position: absolute;
+    display: grid;
+    place-items: center;
+
+    width: 3rem;
+    height: 3rem;
+
+    background-color: rgba(18, 18, 18, 0.6);
+    border: 0.0625rem solid #415058;
+    border-radius: 50%;
+    font-size: 1.25rem;
+
+    transition:
+        color 0.3s,
+        border-color 0.3s;
+}
+
+.lightbox-close {
+    top: 1rem;
+    right: 1rem;
+}
+
+.lightbox-nav {
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.lightbox-prev {
+    left: 1rem;
+}
+
+.lightbox-next {
+    right: 1rem;
+}
+
+.lightbox-close:hover,
+.lightbox-nav:hover {
+    color: #26d4e2;
+    border-color: #26d4e2;
+}
+
+/* stop the page behind the lightbox from scrolling */
+body:has(.lightbox[open]) {
+    overflow: hidden;
 }
 
 /* =========================
@@ -1189,25 +1346,11 @@ figcaption {
     }
 }
 
-/* Case study page */
-/* @media only screen and (max-width: 796px) {
-    .project-page {
-        grid-template-columns: 1fr;
+/* Gallery */
+@media (prefers-reduced-motion: reduce) {
+    .gallery-item,
+    .lightbox[open] {
+        transition: none;
+        animation: none;
     }
-
-    .project-page nav {
-        grid-row: auto;
-        position: static;
-    }
-
-    .projecti-fig,
-    .project-body {
-        grid-column: 1;
-    }
-
-    .sidenav {
-        flex-direction: row;
-        flex-wrap: wrap;
-        gap: 0.5rem 1rem;
-    }
-} */
+}
