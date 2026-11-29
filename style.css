@@ -66,6 +66,7 @@ img {
 
 p,
 li,
+ol,
 a {
     font-family: "Montserrat", sans-serif;
     font-weight: 400;
@@ -558,7 +559,8 @@ footer {
 
 .section-title {
     font:
-        100 clamp(1.5rem, 5.5vw, 3rem) / 1 "Audiowide", sans-serif;
+        100 clamp(1.5rem, 5.5vw, 3rem) / 1 "Audiowide",
+        sans-serif;
     text-align: center;
 
     border: 0.0625rem solid #525252;
@@ -596,7 +598,6 @@ footer {
     max-height: 39.75rem;
 }
 
-/* lone last card: centered under the pair, one column wide */
 .card:last-child:nth-child(odd) {
     grid-column: 1 / -1;
     justify-self: center;
@@ -607,36 +608,6 @@ footer {
     font-size: clamp(1.375rem, 3.2vw, 2.667rem);
     text-align: center;
 }
-
-/* .project-cards {
-    display: grid;
-    grid-template-columns: repeat(
-        4,
-        1fr
-    );
-    gap: 2em;
-}
-
-.card {
-    display: grid;
-    grid-column: span 2;
-
-    position: relative;
-
-    border: 0.0625rem solid #415058;
-    width: 34.375rem;
-    max-height: 39.75rem;
-    margin: 0;
-}
-
-.card-title {
-    font-size: 2.667rem;
-    text-align: center;
-}
-
-.card:last-child:nth-child(odd) {
-    grid-column: 2 / span 2;
-} */
 
 .image-contain {
     width: 36.5rem;
@@ -752,11 +723,15 @@ footer {
 /* =========================
 || PROJECT PAGE
 ========================= */
-.project-page {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
+.project-layout {
+    display: grid;
+    grid-template-columns: 11rem minmax(0, 1fr); /* narrow nav | main content */
+    column-gap: 3rem;
+    row-gap: 3rem;
+    align-items: start;
+
+    width: min(78rem, 100% - 2rem);
+    margin-top: 3rem;
 }
 
 .project-hero {
@@ -773,7 +748,7 @@ footer {
 .project-hero img {
     margin: auto;
     width: 100%;
-    height: 100%;
+    height: auto;
     object-fit: fill;
     object-position: bottom;
 }
@@ -797,7 +772,91 @@ footer {
     margin: 1.5rem 0 0.5rem;
 }
 
-.project-body > div {
+.project-body ul {
+    list-style-type: disc;
+    padding-left: 1rem;
+}
+
+.project-body ol {
+    padding-left: 1rem;
+    margin-bottom: 4rem;
+}
+
+.project-body li {
+    padding-left: 1rem;
+}
+
+.project-body p {
+    margin-bottom: 1rem;
+}
+
+.project-fig,
+.project-body {
+    grid-column: 2;
+}
+
+.project-fig img {
+    width: 100%;
+    height: auto;
+}
+
+.project-layout figure {
+    display: grid;
+}
+
+.project-layout figcaption {
+    font: inherit;
+    color: #f6f6f6;
+}
+
+.sidenav {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+
+    position: sticky;
+    top: 7rem; /* clears the sticky navbar */
+    align-self: start;
+}
+
+.sidenav-list {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+}
+
+.sidenav li {
+    padding: 0.25rem 0;
+}
+
+.sidenav a {
+    font-size: 0.778rem; /* smaller than body text */
+    color: #818181;
+    transition: 0.3s;
+}
+
+.sidenav a:hover,
+.sidenav a:focus-visible {
+    color: #f6f6f6;
+}
+
+.quote-card {
+    margin: 1.5rem 0;
+    padding-left: 1.25rem;
+    border-left: 3px solid #334155;
+}
+.quote-card blockquote {
+    margin: 0 0 0.5rem 0;
+    font-size: 1.125rem;
+    font-style: italic;
+    color: #0f172a;
+}
+.quote-card figcaption {
+    font-size: 0.9rem;
+    color: #64748b;
+}
+
+.project-body > section {
     scroll-margin-top: 6rem;
 }
 
@@ -824,54 +883,6 @@ button.btn-site:hover {
     color: #26d4e2;
     border-color: #26d4e2;
     transition: all 0.3s ease 0s;
-}
-
-.content {
-    display: flex;
-    flex-direction: column;
-    flex: 1 0 0;
-    align-items: flex-start;
-    align-self: stretch;
-
-    padding: 0.5rem;
-    width: 78rem;
-    gap: 3rem;
-}
-
-.projectimg {
-    flex: 1 0 0;
-
-    width: auto;
-    height: 26.0625rem;
-}
-
-.sidenav {
-    position: sticky;
-}
-
-.sidenav_list {
-    display: flex;
-    flex-direction: column;
-    flex-shrink: 0;
-    align-items: flex-start;
-
-    gap: 8px;
-    z-index: 999;
-}
-
-.sidenav li {
-    padding: 0.25rem 0;
-    gap: 0.5rem;
-}
-
-.sidenav a {
-    color: #818181;
-
-    transition: 0.3s;
-}
-
-.sidenav a:hover {
-    color: #f6f6f6;
 }
 
 /* =========================
@@ -927,6 +938,7 @@ button.btn-site:hover {
 /* =========================
 || MEDIA QUERIES
 ========================= */
+/* Card columns, pagedoll, mobile hero/heading */
 @media only screen and (max-width: 796px) {
     /* one column of cards */
     .project-cards {
@@ -950,7 +962,7 @@ button.btn-site:hover {
         padding: 2rem 0.5rem;
     }
 
-    /* hero + About */
+    /* hero + about */
     .hero {
         width: calc(100% - 2rem);
         margin: 0.5rem auto 3rem;
@@ -984,17 +996,38 @@ button.btn-site:hover {
     .nav-list {
         gap: 0.5rem;
     }
-}
 
-/* Pagedoll visability */
-@media only screen and (max-width: 796px) {
+    /* Pagedoll visability */
     .pagedoll {
         display: none;
+    }
+
+    /* Project page stacking */
+    .project-layout {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 1.5rem;
+    }
+
+    .sidenav {
+        grid-column: 1;
+        grid-row: auto;
+        position: static;
+    }
+
+    .sidenav-list {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 0.5rem 1rem;
+    }
+
+    .project-fig,
+    .project-body {
+        grid-column: 1;
     }
 }
 
 /* Change to hamburger nav */
-@media only screen and (max-width: 600px) {
+@media only screen and (max-width: 635px) {
     .site-navbar {
         padding: 0 1.25rem;
     }
@@ -1060,6 +1093,40 @@ button.btn-site:hover {
     }
 }
 
+@media only screen and (max-width: 1080px) {
+    /* Footer: stack and center */
+    .site-footer {
+        flex-direction: column;
+        gap: 1.5rem;
+        padding: 2.5rem 1rem;
+    }
+
+    .copyright,
+    .footer-icons,
+    .footer-email {
+        width: auto;
+    }
+
+    .footer-icons {
+        gap: 0.5rem;
+        order: -1; /* icons first, then email, then copyright */
+    }
+
+    .footer-icons a {
+        padding: 0.75rem;
+        font-size: 1.25rem;
+    }
+
+    .footer-email {
+        order: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .copyright {
+        order: 1;
+    }
+}
+
 /* Hero content size */
 @media only screen and (min-width: 1260px) {
     .hero-container {
@@ -1070,3 +1137,26 @@ button.btn-site:hover {
         margin: auto;
     }
 }
+
+/* Case study page */
+/* @media only screen and (max-width: 796px) {
+    .project-page {
+        grid-template-columns: 1fr;
+    }
+
+    .project-page nav {
+        grid-row: auto;
+        position: static;
+    }
+
+    .projecti-fig,
+    .project-body {
+        grid-column: 1;
+    }
+
+    .sidenav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 0.5rem 1rem;
+    }
+} */
