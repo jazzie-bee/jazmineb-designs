@@ -973,7 +973,7 @@ figcaption {
 }
 
 .gallery-grid--posters {
-    --ratio: 2 / 3;
+    --ratio: 8.5 / 11;
 }
 
 .gallery-item {
