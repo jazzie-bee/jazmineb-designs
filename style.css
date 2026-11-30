@@ -546,7 +546,7 @@ footer {
 }
 
 /* =========================
-|| PAGE CONTENT
+|| WORK PAGE CONTENT
 ========================= */
 .project-section {
     display: flex;
@@ -664,6 +664,13 @@ footer {
 
 .card-link:hover {
     color: #26d4e2;
+}
+
+.card-link--disabled {
+    display: block;
+    text-decoration: none;
+    color: #818181;
+    cursor: not-allowed;
 }
 
 /* =========================
