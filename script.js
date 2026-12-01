@@ -2,6 +2,8 @@ const navbar = document.querySelector(".site-navbar");
 const toggle = document.querySelector(".nav-toggle");
 const menu = document.querySelector("#primary-nav");
 
+/* Smooth back to top */
+
 /* solid navbar after scrolling */
 function updateNavbar() {
   navbar.classList.toggle("site-navbar--scrolled", window.scrollY > 10);
