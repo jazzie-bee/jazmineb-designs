@@ -622,12 +622,13 @@ form .btn {
 
 .card-link {
     text-decoration: underline;
-    cursor: pointer;
     text-align: right;
     margin: 5rem 0 0;
+
+    cursor: pointer;
 }
 
-.card-link:hover {
+.card-link:not(.card-link--disabled):hover {
     color: #26d4e2;
 }
 
@@ -635,6 +636,7 @@ form .btn {
     display: block;
     text-decoration: none;
     color: #818181;
+
     cursor: not-allowed;
 }
 
@@ -1103,9 +1105,6 @@ body:has(.lightbox[open]) {
 || MEDIA QUERIES
 ========================= */
 
-/* Gallery grid columns */
-
-
 /* Hero content size */
 @media only screen and (min-width: 1260px) {
     .hero-container {
@@ -1172,7 +1171,7 @@ body:has(.lightbox[open]) {
     }
 
     .card-link {
-        margin-top: 1rem; /* was 5rem */
+        margin-top: 1rem;
     }
 
     /* Gallery column */
@@ -1222,12 +1221,12 @@ body:has(.lightbox[open]) {
         gap: 0.5rem;
     }
 
-    /* Pagedoll visability */
+    /* pagedoll visability */
     .pagedoll {
         display: none;
     }
 
-    /* Project page stacking */
+    /* project page stacking */
     .project-layout {
         grid-template-columns: minmax(0, 1fr);
         row-gap: 1.5rem;
@@ -1249,7 +1248,7 @@ body:has(.lightbox[open]) {
         grid-column: 1;
     }
 
-    /* Back-to-top replaces pagedoll */
+    /* back-to-top replaces pagedoll */
     .back-to-top {
         position: fixed;
         right: 1rem;
@@ -1287,6 +1286,57 @@ body:has(.lightbox[open]) {
     .back-to-top:focus-visible {
         background-color: #26d4e2;
         color: #121212;
+    }
+}
+
+/* Card captions: narrow screens and touch devices of any width (e.g. tablet landscape) */
+@media screen and (max-width: 796px), screen and (hover: none) {
+    .card {
+        max-height: none;
+    }
+
+    .card .thumbnail {
+        height: auto;
+    }
+
+    .card-overlay,
+    .card:hover .card-overlay,
+    .card:focus-within .card-overlay {
+        position: static;
+        height: auto;
+        gap: 0.25rem;
+        padding: 0.75rem 1rem 1rem;
+        background-color: transparent;
+        overflow: visible;
+        transition: none;
+    }
+
+    .card-desc {
+        display: none;
+    }
+
+    .card-title {
+        font-size: 1.125rem;
+        text-align: left;
+    }
+
+    .card-tags {
+        justify-content: flex-start;
+        font-size: 0.778rem;
+        color: #b5b5b5;
+    }
+
+    .card-link {
+        margin-top: 0.5rem;
+        text-align: left;
+    }
+
+    .card-link:not(.card-link--disabled) {
+        color: #26d4e2;
+    }
+
+    .card-link:not(.card-link--disabled)::after {
+        content: " →";
     }
 }
 
