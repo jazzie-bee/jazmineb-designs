@@ -1,15 +1,19 @@
 const navbar = document.querySelector(".site-navbar");
 const toggle = document.querySelector(".nav-toggle");
 const menu = document.querySelector("#primary-nav");
-
-/* Smooth back to top */
+const backToTop = document.querySelector(".back-to-top");
 
 /* solid navbar after scrolling */
 function updateNavbar() {
   navbar.classList.toggle("site-navbar--scrolled", window.scrollY > 10);
 }
-updateNavbar();
-window.addEventListener("scroll", updateNavbar, { passive: true });
+
+function onScroll() {
+  navbar.classList.toggle("site-navbar--scrolled", window.scrollY > 10);
+  backToTop?.classList.toggle("is-visible", window.scrollY > 400);
+}
+onScroll();
+window.addEventListener("scroll", onScroll, { passive: true });
 
 /* hamburger menu */
 function setMenu(open) {

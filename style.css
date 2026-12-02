@@ -192,7 +192,11 @@ footer {
     gap: 1.5rem;
 }
 
-/* || BLOCKS */
+/* Mobile Back to Top */
+.back-to-top {
+    display: none;
+}
+
 /* || Pagedoll */
 .pagedoll {
     position: fixed;
@@ -267,11 +271,11 @@ footer {
 
 .btn-primary {
     background-color: #d91a4e;
-    /* border: 0.13rem solid transparent;
-    border-radius: 6.3rem; */
+    border: 0.13rem solid transparent;
+    border-radius: 6.3rem;
 
     color: #f6f6f6;
-    /* text-align: center;
+    text-align: center;
     text-transform: uppercase;
     font-weight: 700;
     letter-spacing: 0.1rem;
@@ -280,7 +284,7 @@ footer {
     margin: 0.3rem;
     width: 9.2rem;
 
-    cursor: pointer; */
+    cursor: pointer;
 }
 
 .btn-primary:hover,
@@ -301,6 +305,14 @@ footer {
     color: #26d4e2;
     border-color: #26d4e2;
     transition: all 0.3s ease 0s;
+}
+
+form .btn {
+    align-self: flex-end;
+}
+
+.hero-text .btn {
+    align-self: flex-start;
 }
 
 /* || Nav */
@@ -502,31 +514,6 @@ footer {
     gap: 0.8rem;
 }
 
-.hero-text a.btn {
-    background-color: #d91a4e;
-    border: 0.13rem solid transparent;
-    border-radius: 6.3rem;
-
-    color: #f6f6f6;
-    text-align: center;
-    text-transform: uppercase;
-    font-weight: 700;
-    letter-spacing: 0.1rem;
-
-    padding: 0.6rem 1.3rem;
-    margin: 0.3rem;
-    width: 9.2rem;
-
-    cursor: pointer;
-}
-
-.hero-text a.btn:hover {
-    background-color: transparent;
-    color: #d91a4e;
-    border-color: #d91a4e;
-    transition: all 0.3s ease 0s;
-}
-
 .hero-img img {
     align-items: center;
     max-width: 21.875rem;
@@ -676,7 +663,6 @@ footer {
 /* =========================
 || CONTACT
 ========================= */
-
 .contact,
 .contact-form {
     line-height: 1.25rem;
@@ -686,14 +672,19 @@ footer {
     gap: 1rem;
 }
 
-.contact-text {
+.contact {
+    margin-top: 4rem;
+}
+
+.contact-intro {
     text-align: left;
     margin-bottom: 1.5rem;
     width: 100%;
 }
 
-.contact-text h3 {
-    margin: 0 0 0.3em 0;
+.contact-intro h2 {
+    text-align: left;
+    margin-bottom: 1rem;
 }
 
 #contact-message {
@@ -1293,6 +1284,46 @@ body:has(.lightbox[open]) {
 
     .project-body {
         grid-column: 1;
+    }
+
+    /* Back-to-top replaces pagedoll */
+    .back-to-top {
+        position: fixed;
+        right: 1rem;
+        bottom: 1rem;
+        z-index: 100;
+
+        display: grid;
+        place-items: center;
+        width: 3rem;
+        height: 3rem;
+
+        background-color: #d91a4e;
+        border-radius: 50%;
+        color: #f6f6f6;
+        font-size: 1.25rem;
+
+        /* hidden until the page has been scrolled */
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(0.5rem);
+        transition:
+            opacity 0.3s,
+            transform 0.3s,
+            visibility 0.3s,
+            background-color 0.3s;
+    }
+
+    .back-to-top.is-visible {
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+    }
+
+    .back-to-top:hover,
+    .back-to-top:focus-visible {
+        background-color: #26d4e2;
+        color: #121212;
     }
 }
 
