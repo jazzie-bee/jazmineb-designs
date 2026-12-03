@@ -150,6 +150,7 @@ textarea {
 
 footer {
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: space-between;
     flex: 1;
@@ -676,10 +677,7 @@ form .btn {
 ========================= */
 .copyright {
     width: 40%;
-}
-
-.footer-icons {
-    width: 20%;
+    margin-top: 2rem;
 }
 
 .footer-icons a {
@@ -688,10 +686,6 @@ form .btn {
 
 .footer-icons a:hover {
     color: #26d4e2;
-}
-
-.footer-email {
-    width: 40%;
 }
 
 /* =========================
