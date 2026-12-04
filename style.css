@@ -752,6 +752,13 @@ form .btn {
     overflow: hidden;
 }
 
+.project-hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(rgba(18, 18, 18, 0.35), rgba(18, 18, 18, 0.65));
+}
+
 .project-hero img {
     margin: auto;
     width: 100%;
@@ -761,10 +768,13 @@ form .btn {
 }
 
 .project-hero h1 {
+    max-width: min(90%, 60rem);
+    text-align: center;
+    text-transform: uppercase;
+
     color: #d91a4e;
     position: absolute;
-
-    text-transform: uppercase;
+    
     z-index: 1;
 }
 
@@ -889,6 +899,8 @@ form .btn {
     margin-top: 0;
 }
 
+/* Side-by-side figures (before/after, research graphs) */
+.figure-pair,
 .research-graphs {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
@@ -896,9 +908,24 @@ form .btn {
     margin-top: 1.5rem;
 }
 
+.figure-pair img,
 .research-graph img {
     width: 100%;
     height: auto;
+}
+
+/* Logo panels: logos of different shapes sit in matching boxes */
+.logo-figure {
+    align-content: center;
+    max-width: 32rem;
+    padding: 1.5rem;
+    background-color: #1a1a1a;
+    border: 0.0625rem solid #415058;
+}
+
+.figure-pair .logo-figure {
+    margin-block: 0;
+    max-width: none;
 }
 
 figcaption {
@@ -931,6 +958,11 @@ figcaption {
     border: 0.0625rem solid #415058;
     border-radius: 6.3rem;
     font-size: 0.889rem;
+}
+
+.hero--about .hero-container {
+    flex-wrap: wrap;
+    gap: 2rem;
 }
 
 /* =========================
