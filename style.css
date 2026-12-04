@@ -774,7 +774,7 @@ form .btn {
 
     color: #d91a4e;
     position: absolute;
-    
+
     z-index: 1;
 }
 
@@ -880,23 +880,35 @@ form .btn {
     scroll-margin-top: 6rem;
 }
 
-.overview-layout {
+/* Text beside a figure; stacks when there isn't room (was .overview-layout) */
+.split {
     display: flex;
     flex-wrap: wrap;
     align-items: flex-start;
     gap: 2rem;
 }
 
-.overview-text {
+.split-text {
     flex: 3 1 20rem;
 }
 
-.overview-layout .project-fig {
+.split .project-fig {
     flex: 2 1 14rem;
+    margin-block: 0;
 }
 
-.overview-text h3:first-child {
+.split-text > :first-child {
     margin-top: 0;
+}
+
+/* Standalone wide figure (the vinyl mockup) */
+.project-fig--wide {
+    max-width: 48rem;
+}
+
+/* Keeps long paragraphs readable on short pages */
+.project-body p {
+    max-width: 70ch;
 }
 
 /* Side-by-side figures (before/after, research graphs) */
