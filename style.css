@@ -48,7 +48,8 @@ img {
 p,
 li,
 ol,
-a {
+a,
+dt {
     font-family: "Montserrat", sans-serif;
     font-weight: 400;
     font-size: 1rem;
@@ -295,6 +296,20 @@ form .btn {
 
 .see-more {
     margin-bottom: 4rem;
+}
+
+/* || Pills (About tools, project details) */
+.pill-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.pill-list > * {
+    padding: 0.4rem 0.9rem;
+    border: 0.0625rem solid #415058;
+    border-radius: 6.3rem;
+    font-size: 0.889rem;
 }
 
 /* =====================
@@ -911,6 +926,25 @@ form .btn {
     margin-block: 0;
 }
 
+/* Project details: always two columns, even with three items */
+.project-info {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem 1.5rem;
+    margin: 1.5rem 0;
+}
+
+.project-info dt {
+    margin-bottom: 0.5rem;
+
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.778rem;
+    font-weight: 700;
+    letter-spacing: 0.1rem;
+    text-transform: uppercase;
+    color: #26d4e2;
+}
+
 .figure-pair,
 .research-graphs {
     display: grid;
@@ -1023,23 +1057,13 @@ figcaption {
     gap: 2rem;
 }
 
-.tool-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-    margin: 0.75rem 0 1.5rem;
-}
-
-.tool-list li {
-    padding: 0.4rem 0.9rem;
-    border: 0.0625rem solid #415058;
-    border-radius: 6.3rem;
-    font-size: 0.889rem;
-}
-
 .hero--about .hero-container {
     flex-wrap: wrap;
     gap: 2rem;
+}
+
+#tools .pill-list {
+    margin: 0.75rem 0 1.5rem;
 }
 
 /* =========================
@@ -1538,6 +1562,11 @@ body:has(.lightbox[open]) {
     /* Gallery column */
     .gallery-grid {
         grid-template-columns: 1fr;
+    }
+
+    /* Pill style on mobile */
+    .project-info {
+        grid-template-columns: 1fr
     }
 }
 
