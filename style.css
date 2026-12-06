@@ -664,6 +664,8 @@ form .btn {
 .card-link--disabled {
     display: block;
     text-decoration: none;
+    text-align: right;
+    margin: 5rem 0 0;
     color: #818181;
 
     cursor: not-allowed;
@@ -716,36 +718,41 @@ form .btn {
     color: #26d4e2;
 }
 
-/* =========================
-|| PROJECT PAGE
-========================= */
+/* ==================================================
+|| PROJECT PAGES
+   1. Shared styles
+   2. Full case study    (.project-page--case-study)
+   3. Detailed project   (.project-page--detailed)
+   4. Design & process   (.project-page--simple)
+=====================================================
+
+-----------------------------------------------------
+|| 1. SHARED
+----------------------------------------------------- */
+
+/* Page shell. Page types override --section-gap (space between sections) */
 .project-page {
+    --section-gap: 3rem;
+
     display: flex;
     flex-direction: column;
     align-items: center;
 }
 
+/* Optional external-link button; adds no gap on projects without one */
 .project-page > .btn {
     margin: 1.5rem 0;
 }
 
-.project-layout {
-    display: grid;
-    grid-template-columns: 11rem minmax(0, 1fr);
-    column-gap: 3rem;
-    row-gap: 3rem;
-    align-items: start;
-
-    width: min(78rem, 100% - 2rem);
-    margin-top: 1rem;
-}
-
+/* Hero */
 .project-hero {
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     position: relative;
+    isolation: isolate;
+
     width: 100%;
     height: clamp(16rem, 45vh, 28rem);
     overflow: hidden;
@@ -763,68 +770,32 @@ form .btn {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: center 20%;
+    object-position: var(--hero-focus, center 20%);
 }
 
 .project-hero h1 {
+    position: absolute;
+    z-index: 1;
+
     max-width: min(90%, 60rem);
     text-align: center;
     text-transform: uppercase;
+}
 
-    position: absolute;
+/* Layout: sidenav left, content right */
+.project-layout {
+    display: grid;
+    grid-template-columns: 11rem minmax(0, 1fr);
+    column-gap: 3rem;
+    row-gap: 3rem;
+    align-items: start;
 
-    z-index: 1;
+    width: min(78rem, 100% - 2rem);
+    margin-top: 1rem;
 }
 
 .project-body {
     grid-column: 2;
-}
-
-.project-body h2 {
-    margin: 2rem 0 1.5rem;
-    text-align: left;
-    font-size: 2rem;
-}
-
-.project-body h3 {
-    font-size: 1.333rem;
-    margin: 1.5rem 0 0.5rem;
-}
-
-.project-body ul {
-    list-style-type: disc;
-    padding-left: 1rem;
-}
-
-.project-body ol {
-    padding-left: 1rem;
-    margin-bottom: 4rem;
-}
-
-.project-body li {
-    padding-left: 1rem;
-}
-
-.project-body p {
-    margin-bottom: 1rem;
-}
-
-.project-body section {
-    margin-bottom: 3rem;
-}
-
-.project-fig img {
-    width: 100%;
-    height: auto;
-}
-
-.project-layout figure {
-    display: grid;
-    margin-block: 1.5rem;
-}
-
-.project-layout figcaption {
-    color: #f6f6f6;
 }
 
 .sidenav {
@@ -832,7 +803,7 @@ form .btn {
     grid-row: 1;
 
     position: sticky;
-    top: 7rem; /* clears the sticky navbar */
+    top: 7rem;
     align-self: start;
 }
 
@@ -848,7 +819,7 @@ form .btn {
 }
 
 .sidenav a {
-    font-size: 0.778rem; /* smaller than body text */
+    font-size: 0.778rem;
     color: #818181;
     transition: 0.3s;
 }
@@ -858,27 +829,68 @@ form .btn {
     color: #f6f6f6;
 }
 
-.quote-card {
-    margin: 1.5rem 0;
-    padding-left: 1.25rem;
-    border-left: 3px solid #334155;
-}
-.quote-card blockquote {
-    margin: 0 0 0.5rem 0;
-    font-size: 1.125rem;
-    font-style: italic;
-    color: #0f172a;
-}
-.quote-card figcaption {
-    font-size: 0.9rem;
-    color: #64748b;
-}
-
+/* Body text */
 .project-body > section {
+    margin-bottom: var(--section-gap);
     scroll-margin-top: 6rem;
 }
 
-/* Text beside a figure; stacks when there isn't room (was .overview-layout) */
+.project-body > section:first-child h2 {
+    margin-top: 0;
+}
+
+.project-body h2 {
+    margin: 2rem 0 1.5rem;
+    text-align: left;
+    font-size: 2rem;
+}
+
+.project-body h3 {
+    margin: 1.5rem 0 0.5rem;
+    font-size: 1.333rem;
+}
+
+.project-body p {
+    max-width: 70ch;
+    margin-bottom: 1rem;
+}
+
+.project-body ul,
+.project-body ol {
+    padding-left: 1.25rem;
+    margin-bottom: 1rem;
+}
+
+.project-body ul {
+    list-style-type: disc;
+}
+
+.project-body li + li {
+    margin-top: 0.4rem;
+}
+
+/* Figures */
+.project-body figure {
+    display: grid;
+    margin-block: 1.5rem;
+}
+
+.project-fig img {
+    width: 100%;
+    height: auto;
+}
+
+.project-fig--wide {
+    max-width: 48rem;
+}
+
+/* tall images: sketch pages, phone screens */
+.project-fig--portrait img {
+    width: auto;
+    max-height: 36rem;
+    margin-inline: auto;
+}
+
 .split {
     display: flex;
     flex-wrap: wrap;
@@ -890,26 +902,15 @@ form .btn {
     flex: 3 1 20rem;
 }
 
+.split-text > :first-child {
+    margin-top: 0;
+}
+
 .split .project-fig {
     flex: 2 1 14rem;
     margin-block: 0;
 }
 
-.split-text > :first-child {
-    margin-top: 0;
-}
-
-/* Standalone wide figure (the vinyl mockup) */
-.project-fig--wide {
-    max-width: 48rem;
-}
-
-/* Keeps long paragraphs readable on short pages */
-.project-body p {
-    max-width: 70ch;
-}
-
-/* Side-by-side figures (before/after, research graphs) */
 .figure-pair,
 .research-graphs {
     display: grid;
@@ -918,24 +919,14 @@ form .btn {
     margin-top: 1.5rem;
 }
 
+.figure-pair > figure {
+    margin-block: 0;
+}
+
 .figure-pair img,
-.research-graph img {
+.research-graphs img {
     width: 100%;
     height: auto;
-}
-
-/* Logo panels: logos of different shapes sit in matching boxes */
-.logo-figure {
-    align-content: center;
-    max-width: 32rem;
-    padding: 1.5rem;
-    background-color: #1a1a1a;
-    border: 0.0625rem solid #415058;
-}
-
-.figure-pair .logo-figure {
-    margin-block: 0;
-    max-width: none;
 }
 
 figcaption {
@@ -945,11 +936,87 @@ figcaption {
     font-weight: 400;
     font-size: 0.778rem;
     letter-spacing: 0.03rem;
-    text-align: center;
+    text-align: left;
+
+    padding-left: 0.75rem;
+    border-left: 0.125rem solid #26d4e2;
+
     color: #b5b5b5;
 }
 
-/* =========================
+/* --------------------------------------------------
+|| 2. FULL CASE STUDY
+----------------------------------------------------- */
+.project-page--case-study {
+    --section-gap: 4rem;
+}
+
+/* User quotes from the usability study */
+.quote-card {
+    padding-left: 1.25rem;
+    border-left: 0.1875rem solid #26d4e2;
+}
+
+.quote-card blockquote {
+    margin: 0 0 0.5rem;
+    font-size: 1.125rem;
+    font-style: italic;
+}
+
+.quote-card figcaption {
+    text-align: left;
+}
+
+/* Embedded Figma prototype */
+.prototype-embed {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+}
+
+.prototype-embed iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    /* aspect-ratio: var(--embed-ratio, 16 / 10); */
+    aspect-ratio: var(--embed-ratio, 9 / 16);
+}
+
+/* -------------------------------------------------
+|| 3. DETAILED PROJECT (clear problem and solution)
+---------------------------------------------------- */
+/* uses the shared 3rem --section-gap */
+
+/* Logo / brand panels: different shaped logos sit in matching boxes */
+.logo-figure {
+    align-content: center;
+    max-width: 32rem;
+    padding: 1.5rem;
+    background-color: #1a1a1a;
+    border: 0.0625rem solid #415058;
+}
+
+.figure-pair .logo-figure {
+    max-width: none;
+}
+
+/* ------------------------------------------------
+|| 4. DESIGN & PROCESS (the design is the focus)
+--------------------------------------------------- */
+.project-page--simple {
+    --section-gap: 2.5rem;
+}
+
+/* image gets more room than the text (shared default: text leads) */
+.project-page--simple .split-text {
+    flex: 2 1 16rem;
+}
+
+.project-page--simple .split .project-fig {
+    flex: 3 1 18rem;
+}
+
+/* ======================
 || ABOUT PAGE
 ========================= */
 .about {
