@@ -97,7 +97,6 @@
                                         <span>HTML</span>
                                         <span>CSS</span>
                                         <span>vanilla JavaScript</span>
-                                        <span>Font Awesome</span>
                                     </dd>
                                 </div>
                                 <div>
@@ -121,7 +120,11 @@
                         <div class="split-text">
                             <h2>The Process</h2>
                         
-                            <p></p>
+                            <p>I started this music player in 2023 as a way to practice CSS layout and vanilla JavaScript. I got the styling where I wanted it but got stuck on the JavaScript, as well as the audio and image paths breaking when I reorganized my project files, so I set the project aside.</p>
+
+                            <p>Coming back to it, I started by cleaning up my code. When I originally  wrote the HTML, I was not writing semantically. I then began to debug by taking a look at the browser console to find errors. I had file paths that pointed to my local machine instead of the project folder, and my script was also running before the page had loaded, which would explain why my original JS wasn't doing anything.</p>
+
+                            <p>After restructuring the code and fixing my paths, I rebuilt the core controls and added the features I had originally planned for: shuffle, favorites button, a share button, and a playlist. I also converted the image to WebP to reduce load time.</p>
                         </div>
                     </div>
                 </section>
@@ -129,9 +132,11 @@
                 <section id="design">
                     <h2>The Design</h2>
 
-                    <p>A clean design with accent color on play/pause and favorite button.</p>
+                    <p>I wanted a simple, moody interface that kept the attention on the music. The player uses a dark gradient that's easy on the eyes and a striking crimson accent color for the play button.</p>
 
-                    <p></p>
+                    <p>I went with a circular album cover and round buttons to give the layout a soft, vinyl-like feel, while Roboto keeps the type clean and readable.</p>
+
+                    <p>I included accessibility into the design by giving every control a label, the player is keyboard navigable, and focus states are visible. I also raised the contrast of the text and icons, which were originally dark on dark.</p>
 
                     <div class="split">
                         <figure class="project-fig">
@@ -148,11 +153,21 @@
                 <section id="reflection">
                     <h2>Outcome &amp; Reflection</h2>
 
-                    <p></p>
+                    <p>This project helped me strengthen my JavaScript skills. Coming back to it after three years also showed me how much I've learned as well. Upon openeing the code I questioned how I hadn't written the HTML semantically and why I hadn't used better organization for my CSS.</p>
+
+                    <p>The biggest lessons here were how much script loading order matters, why relative paths matter when hosting on GitHub Pages, and how much easier a project is to maintain when the data is kept separate from the logic.</p>
+
+                    <h3>Next Steps</h3>
+
+                    <ul>
+                        <li>Make playlist a pop-up</li>
+                        <li>Add volume control and repeat mode</li>
+                        <li>Show loading state while track buffers</li>
+                    </ul>
 
                     <figure class="project-fig">
-                        <img src="" alt="">
-                        <figcaption></figcaption>
+                        <img src="https://i.ibb.co/j99Z7Y2t/music-player-project-page.png" alt="Screenshot of grey music player agaisnt mid-dark grey gradient background with red album cover art">
+                        <figcaption>Final music player website screenshot</figcaption>
                     </figure>
                 </section>
             </div>
