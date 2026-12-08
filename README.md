@@ -2,7 +2,7 @@
 
 ## Intro
 
-This site is for my design portfolio. Graphi design, UI/UX design, and Web design.
+This site is for my design portfolio. Graphic design, UI/UX design, and Web design.
 
 ## URL
 
