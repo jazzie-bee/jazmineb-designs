@@ -25,7 +25,7 @@ body {
     flex-direction: column;
 
     background-image:
-        url(images/Grid_Pattern_top.svg), url(images/Grid_Pattern_btm.svg);
+        url(images/Grid-Pattern-top.svg), url(images/Grid-Pattern-btm.svg);
     background-color: #121212;
     background-position:
         top center,
